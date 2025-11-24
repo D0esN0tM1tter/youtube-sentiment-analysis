@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎭 YouTube Sentiment</h1>
+      <button id="themeToggle" class="icon-btn">🌙</button>
+    </header>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Analyse en cours...</p>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <div id="stats" class="stats hidden">
+      <div class="stat-card positive">
+        <span class="emoji">😊</span>
+        <span class="label">Positif</span>
+        <span class="value" id="positiveCount">0</span>
+        <span class="percent" id="positivePercent">0%</span>
+      </div>
+      <div class="stat-card neutral">
+        <span class="emoji">😐</span>
+        <span class="label">Neutre</span>
+        <span class="value" id="neutralCount">0</span>
+        <span class="percent" id="neutralPercent">0%</span>
+      </div>
+      <div class="stat-card negative">
+        <span class="emoji">😠</span>
+        <span class="label">Négatif</span>
+        <span class="value" id="negativeCount">0</span>
+        <span class="percent" id="negativePercent">0%</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="analyzeBtn" class="btn-primary">Analyser les commentaires</button>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="positive">Positifs</button>
+        <button class="filter-btn" data-filter="neutral">Neutres</button>
+        <button class="filter-btn" data-filter="negative">Négatifs</button>
+      </div>
+    </div>
+
+    <div id="results" class="results hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
